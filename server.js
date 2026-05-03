@@ -307,4 +307,9 @@ app.get('/proxy-media', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => console.log(`✅ InstaFetch running at http://localhost:${PORT}`));
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+    app.listen(PORT, () => console.log(`✅ InstaFetch running at http://localhost:${PORT}`));
+}
+
+// Export for Vercel Serverless
+module.exports = app;
